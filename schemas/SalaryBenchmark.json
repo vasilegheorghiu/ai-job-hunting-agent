@@ -1,0 +1,21 @@
+{
+  "entity_name": "SalaryBenchmark",
+  "description": "Swiss salary benchmark data by role category and region",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "role_category": { "type": "string", "description": "Role category (Digital Analytics, Digital Marketing, AI/ML)" },
+      "region": { "type": "string", "description": "Swiss region (Zurich, Geneva, Basel, etc.)" },
+      "junior_min": { "type": "number", "description": "Junior minimum salary (CHF)" },
+      "junior_max": { "type": "number", "description": "Junior maximum salary (CHF)" },
+      "mid_min": { "type": "number", "description": "Mid-level minimum salary (CHF)" },
+      "mid_max": { "type": "number", "description": "Mid-level maximum salary (CHF)" },
+      "senior_min": { "type": "number", "description": "Senior minimum salary (CHF)" },
+      "senior_max": { "type": "number", "description": "Senior maximum salary (CHF)" },
+      "currency": { "type": "string", "default": "CHF" },
+      "last_updated": { "type": "string", "format": "date", "description": "Last data update" },
+      "notes": { "type": "string", "description": "Additional notes" }
+    },
+    "required": ["role_category", "region"]
+  }
+}

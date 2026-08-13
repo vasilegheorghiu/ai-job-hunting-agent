@@ -1,0 +1,21 @@
+{
+  "entity_name": "LinkedInProfile",
+  "description": "User's LinkedIn profile data used for job matching",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "profile_id": { "type": "string", "description": "LinkedIn profile ID" },
+      "full_name": { "type": "string", "description": "Full name" },
+      "headline": { "type": "string", "description": "LinkedIn headline" },
+      "location": { "type": "string", "description": "Location" },
+      "summary": { "type": "string", "description": "Profile summary" },
+      "experience": { "type": "string", "description": "Work experience (JSON or text)" },
+      "education": { "type": "string", "description": "Education history" },
+      "skills": { "type": "array", "items": { "type": "string" }, "description": "List of skills" },
+      "languages": { "type": "string", "description": "Language proficiencies" },
+      "extracted_keywords": { "type": "array", "items": { "type": "string" }, "description": "Keywords extracted for matching" },
+      "last_synced_at": { "type": "string", "format": "date-time", "description": "Last sync timestamp" }
+    },
+    "required": ["profile_id", "full_name"]
+  }
+}

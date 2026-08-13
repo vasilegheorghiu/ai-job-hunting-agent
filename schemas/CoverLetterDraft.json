@@ -1,0 +1,18 @@
+{
+  "entity_name": "CoverLetterDraft",
+  "description": "Generated cover letters tailored to specific job listings",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "job_listing_ref": { "type": "string", "description": "Reference to JobListing entity" },
+      "language": { "type": "string", "enum": ["en", "de", "fr"], "description": "Cover letter language" },
+      "draft_text": { "type": "string", "description": "Initial AI-generated draft" },
+      "revised_text": { "type": "string", "description": "Revised version after user feedback" },
+      "status": { "type": "string", "enum": ["draft", "reviewed", "finalized"], "description": "Draft status" },
+      "tone": { "type": "string", "description": "Tone used (professional, warm, direct)" },
+      "vasile_feedback": { "type": "string", "description": "User feedback notes" },
+      "generated_date": { "type": "string", "format": "date", "description": "When the draft was generated" }
+    },
+    "required": ["job_listing_ref", "language", "status"]
+  }
+}

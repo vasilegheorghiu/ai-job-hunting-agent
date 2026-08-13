@@ -1,0 +1,18 @@
+{
+  "entity_name": "PipelineSnapshot",
+  "description": "Weekly snapshots of the job application pipeline",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "snapshot_date": { "type": "string", "format": "date", "description": "Date of the snapshot" },
+      "new_count": { "type": "number", "description": "Jobs in 'new' status" },
+      "saved_count": { "type": "number", "description": "Jobs in 'saved' status" },
+      "applied_count": { "type": "number", "description": "Jobs applied to" },
+      "interview_count": { "type": "number", "description": "Jobs in interview stage" },
+      "offer_count": { "type": "number", "description": "Job offers received" },
+      "rejected_count": { "type": "number", "description": "Rejections" },
+      "top_opportunities": { "type": "string", "description": "Summary of top opportunities" }
+    },
+    "required": ["snapshot_date"]
+  }
+}

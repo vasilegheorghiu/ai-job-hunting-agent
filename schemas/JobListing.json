@@ -1,0 +1,35 @@
+{
+  "entity_name": "JobListing",
+  "description": "Core entity tracking all job listings discovered during scans",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string", "description": "Job title" },
+      "company": { "type": "string", "description": "Company name" },
+      "company_website": { "type": "string", "description": "Company website URL" },
+      "location": { "type": "string", "description": "Job location" },
+      "url": { "type": "string", "description": "Direct URL to job posting" },
+      "application_url": { "type": "string", "description": "Application form URL" },
+      "description": { "type": "string", "description": "Full job description text" },
+      "job_board": { "type": "string", "description": "Source board (LinkedIn, jobs.ch, etc.)" },
+      "source_type": { "type": "string", "description": "Source type (apify, web_search, manual)" },
+      "posted_date": { "type": "string", "format": "date", "description": "When the job was posted" },
+      "deadline": { "type": "string", "format": "date", "description": "Application deadline" },
+      "match_score": { "type": "number", "minimum": 0, "maximum": 100, "description": "Relevance score (0-100)" },
+      "match_reasons": { "type": "array", "items": { "type": "string" }, "description": "Why this job matched" },
+      "status": { "type": "string", "enum": ["new", "saved", "applied", "interview", "offer", "rejected"], "description": "Pipeline status" },
+      "seniority_level": { "type": "string", "description": "Seniority (Junior, Mid, Senior, Head, Director)" },
+      "salary_range": { "type": "string", "description": "Salary range if mentioned in posting" },
+      "language_requirements": { "type": "string", "description": "Required languages" },
+      "permit_friendliness": { "type": "string", "enum": ["favorable", "uncertain", "restricted"], "description": "Permit compatibility" },
+      "permit_notes": { "type": "string", "description": "Notes on permit requirements" },
+      "applicant_count": { "type": "number", "description": "Number of applicants (if visible)" },
+      "date_discovered": { "type": "string", "format": "date", "description": "When the job was found" },
+      "date_applied": { "type": "string", "format": "date", "description": "When application was submitted" },
+      "tailored_resume_url": { "type": "string", "description": "URL to generated tailored resume PDF" },
+      "cover_letter_ref": { "type": "string", "description": "Reference to CoverLetterDraft entity" },
+      "application_notes": { "type": "string", "description": "Notes on application process" }
+    },
+    "required": ["title", "company", "url", "status"]
+  }
+}
